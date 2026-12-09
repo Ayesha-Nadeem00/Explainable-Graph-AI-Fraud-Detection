@@ -1,0 +1,19 @@
+
+# Raw datasets
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Secrets
+.env
+.streamlit/secrets.toml
+*.key
+
+# Virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
