@@ -14,9 +14,10 @@ def test_metrics_range():
 
 
 def test_parse_name():
-    m = parse_name("elliptic_rf_agg_temporal__rm10_seed2.csv")
-    assert (m["model"], m["split"], m["tag"], m["seed"]) == ("rf_agg", "temporal", "rm10", 2)
-    assert parse_name("amazon_gcn_inductive_seed0.csv")["tag"] == "base"
+    m = parse_name("elliptic_temporal_rf_localagg_remove20_class_weight_seed0.csv.gz")
+    assert (m["dataset"], m["split"], m["model"], m["features"], m["noise"], m["imbalance"], m["seed"]) == \
+        ("elliptic", "temporal", "rf", "localagg", "remove20", "class_weight", 0)
+    assert parse_name("not_a_valid_name.csv.gz") is None
 
 
 def test_rings():

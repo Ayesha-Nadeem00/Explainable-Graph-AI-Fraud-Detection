@@ -31,8 +31,9 @@ def test_groups_and_buckets():
 def test_summarize_and_table(tmp_path):
     for seed in range(3):
         for model, q in [("rf", "perfect"), ("logreg", "random")]:
-            fake(quality=q, seed=seed).to_csv(tmp_path / f"elliptic_{model}_temporal_seed{seed}.csv", index=False)
-    out = table_from_preds("elliptic", tmp_path, tmp_path / "tables", n_boot=50)
+            fake(quality=q, seed=seed).rename(columns={"subset": "split"}).to_csv(
+                tmp_path / f"elliptic_temporal_{model}_raw_none_class_weight_seed{seed}.csv.gz", index=False)
+    out = table_from_preds("elliptic", tmp_path, tmp_path / "tables", n_boot=0)
     rf = out[out.model == "rf"].iloc[0]; lg = out[out.model == "logreg"].iloc[0]
     assert rf.f1_mean == 1.0 and lg.f1_mean < 0.35 and rf.n_seeds == 3
     assert (tmp_path / "tables/elliptic_summary.csv").exists()

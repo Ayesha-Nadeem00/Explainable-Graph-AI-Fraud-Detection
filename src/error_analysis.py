@@ -1,12 +1,12 @@
 """SOP-8.6 error analysis: 10 misclassified nodes + 10 poorly explained rings, grouped by cause.
 Run after the final models exist:
-  python src/error_analysis.py --dataset elliptic --model gcn
+  python src/error_analysis.py --stem elliptic_temporal_gcn_graph_none_class_weight
 It writes CSVs with a *suggested* cause. READ each case and correct the `cause` column by hand,
 then re-run with --summarise to get the grouped table for the report."""
 import argparse
 from pathlib import Path
 import pandas as pd
-from io_utils import load_pred_file, threshold_from_val
+from io_utils import load_pred_file, threshold_for
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,8 +20,8 @@ def suggest_node_cause(r):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="elliptic"); ap.add_argument("--model", default="gcn")
-    ap.add_argument("--split", default=None); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--stem", default=None, help="file name without _seedK.csv.gz")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--summarise", action="store_true")
     a = ap.parse_args()
     out = ROOT / "results/tables"
@@ -33,11 +33,14 @@ def main():
             print(f, "\n", d.groupby("cause").size().sort_values(ascending=False).to_string(), "\n")
             d.groupby("cause").size().rename("count").to_csv(out / f.replace(".csv", "_by_cause.csv"))
         return
-    split = a.split or {"elliptic": "temporal", "amazon": "inductive"}[a.dataset]
-    df = load_pred_file(ROOT / f"results/preds/{a.dataset}_{a.model}_{split}_seed{a.seed}.csv")
-    thr = threshold_from_val(df); te = df[df.subset == "test"].copy()
+    if not a.stem:
+        raise SystemExit("Give --stem, e.g. elliptic_temporal_gcn_graph_none_class_weight (see inspect_preds.py)")
+    path = ROOT / f"results/preds/{a.stem}_seed{a.seed}.csv.gz"
+    dataset, model = a.stem.split("_")[0], a.stem.split("_")[2]
+    df = load_pred_file(path)
+    thr, _ = threshold_for(path, df); te = df[df.subset == "test"].copy()
     te["pred"] = (te.y_score >= thr).astype(int)
-    dp = ROOT / f"results/degrees/{a.dataset}.csv"
+    dp = ROOT / f"results/degrees/{dataset}.csv"
     if dp.exists(): te = te.merge(pd.read_csv(dp), on="node_id", how="left")
     wrong = te[te.pred != te.y_true].copy()
     wrong["confidence_error"] = (wrong.y_score - thr).abs()
@@ -46,7 +49,7 @@ def main():
     sel["cause"] = sel.apply(suggest_node_cause, axis=1)
     sel.to_csv(out / "error_nodes.csv", index=False); print(f"wrote error_nodes.csv ({len(sel)} rows) - CHECK the cause column")
 
-    rec = ROOT / f"results/explanations/{a.dataset}_{a.model}_records.csv"
+    rec = ROOT / f"results/explanations/{dataset}_{model}_records.csv"
     if rec.exists():
         r = pd.read_csv(rec); r = r[r.condition == "base"]
         g = r.groupby("ring_id").agg(recall=("recall", "mean"), ring_size=("ring_size", "first"),
