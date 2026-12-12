@@ -1,0 +1,18 @@
+{
+  "name": "elliptic_temporal_majority_localagg_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "majority",
+  "features": "localagg",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {},
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.08621790777877124,
+  "val_threshold": 0.5,
+  "val_f1": 0.0,
+  "test_pr_auc": 0.04614862572107228,
+  "test_f1_at_val_threshold": 0.0,
+  "seconds": 1.0
+}

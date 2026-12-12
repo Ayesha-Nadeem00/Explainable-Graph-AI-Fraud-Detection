@@ -1,0 +1,20 @@
+{
+  "name": "elliptic_temporal_lr_localagg_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "lr",
+  "features": "localagg",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "C": 100.0
+  },
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.50683178627614,
+  "val_threshold": 0.9297709465026855,
+  "val_f1": 0.6756238003838771,
+  "test_pr_auc": 0.33265947806152363,
+  "test_f1_at_val_threshold": 0.4380069524913094,
+  "seconds": 15.3
+}
