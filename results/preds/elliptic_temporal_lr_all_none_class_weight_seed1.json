@@ -1,0 +1,20 @@
+{
+  "name": "elliptic_temporal_lr_all_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "lr",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "C": 0.01
+  },
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.5253078524875109,
+  "val_threshold": 0.9295392036437988,
+  "val_f1": 0.5659411011523687,
+  "test_pr_auc": 0.18150267470038917,
+  "test_f1_at_val_threshold": 0.26,
+  "seconds": 11.1
+}

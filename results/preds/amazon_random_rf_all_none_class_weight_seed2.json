@@ -1,0 +1,21 @@
+{
+  "name": "amazon_random_rf_all_none_class_weight_seed2",
+  "dataset": "amazon",
+  "split": "random",
+  "model": "rf",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "max_depth": 10,
+    "min_samples_leaf": 5
+  },
+  "train_rows_after_imbalance": 5183,
+  "val_pr_auc": 0.9119252349363014,
+  "val_threshold": 0.7648492720500567,
+  "val_f1": 0.8553054662379421,
+  "test_pr_auc": 0.9229301952510786,
+  "test_f1_at_val_threshold": 0.8534201954397395,
+  "seconds": 6.7
+}

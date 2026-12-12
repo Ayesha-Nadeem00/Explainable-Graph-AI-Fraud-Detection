@@ -1,0 +1,20 @@
+{
+  "name": "elliptic_random_lr_localagg_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "lr",
+  "features": "localagg",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "C": 100.0
+  },
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.8882863036194278,
+  "val_threshold": 0.8488097190856934,
+  "val_f1": 0.8382252559726963,
+  "test_pr_auc": 0.8853240469555002,
+  "test_f1_at_val_threshold": 0.8306010928961749,
+  "seconds": 19.3
+}

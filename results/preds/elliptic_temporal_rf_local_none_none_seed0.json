@@ -1,0 +1,21 @@
+{
+  "name": "elliptic_temporal_rf_local_none_none_seed0",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "rf",
+  "features": "local",
+  "noise": "none",
+  "imbalance": "none",
+  "seed": 0,
+  "params": {
+    "max_depth": 20,
+    "min_samples_leaf": 1
+  },
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.9254181282617989,
+  "val_threshold": 0.6076507646854362,
+  "val_f1": 0.9060773480662984,
+  "test_pr_auc": 0.5341108059586281,
+  "test_f1_at_val_threshold": 0.6067415730337079,
+  "seconds": 24.9
+}

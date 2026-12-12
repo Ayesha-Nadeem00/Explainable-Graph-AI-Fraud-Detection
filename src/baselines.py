@@ -31,7 +31,7 @@ MODELS = ("majority", "lr", "rf")
 IMBALANCE = ("none", "class_weight", "oversample", "undersample")
 PARAM_GRIDS = {
     "majority": {},
-    "lr": {"C": [0.01, 0.1, 1.0, 10.0]},
+    "lr": {"C": [0.01, 0.1, 1.0, 10.0, 100.0]},
     "rf": {"max_depth": [10, 20, None], "min_samples_leaf": [1, 5]},
 }
 

@@ -1,0 +1,18 @@
+{
+  "name": "elliptic_random_majority_all_none_class_weight_seed0",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "majority",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 0,
+  "params": {},
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.09758589858219441,
+  "val_threshold": 0.5,
+  "val_f1": 0.0,
+  "test_pr_auc": 0.09761339215020925,
+  "test_f1_at_val_threshold": 0.0,
+  "seconds": 0.4
+}

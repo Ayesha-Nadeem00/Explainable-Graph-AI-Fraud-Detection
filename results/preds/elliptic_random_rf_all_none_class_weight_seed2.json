@@ -1,0 +1,21 @@
+{
+  "name": "elliptic_random_rf_all_none_class_weight_seed2",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "rf",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "max_depth": 20,
+    "min_samples_leaf": 1
+  },
+  "train_rows_after_imbalance": 29894,
+  "val_pr_auc": 0.986855814212123,
+  "val_threshold": 0.491068833157413,
+  "val_f1": 0.9554655870445344,
+  "test_pr_auc": 0.9845619249092757,
+  "test_f1_at_val_threshold": 0.9516994633273703,
+  "seconds": 14.9
+}
