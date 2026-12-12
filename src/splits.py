@@ -39,6 +39,8 @@ def random_split(
         n_train, n_val = len(like["train"]), len(like["val"])
     else:
         pool = np.flatnonzero(g.labelled_mask)
+        if len(pool) == 0:
+            raise ValueError("graph has no labelled nodes; check the labels and first_labelled in load_amazon")
         n_train = int(round(fractions[0] * len(pool)))
         n_val = int(round(fractions[1] * len(pool)))
 
