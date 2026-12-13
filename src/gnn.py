@@ -51,10 +51,12 @@ class Net(nn.Module):
 
 
 def undirected(edge_index: np.ndarray) -> torch.Tensor:
-    """Both directions, no self-loops, no duplicates."""
+    """Both directions, no self-loops, no duplicates (edges packed into one int key: fast on millions of edges)."""
     both = np.concatenate([edge_index, edge_index[::-1]], axis=1)
     both = both[:, both[0] != both[1]]
-    return torch.from_numpy(np.unique(both, axis=1).astype(np.int64))
+    n = int(both.max()) + 1
+    key = np.unique(both[0].astype(np.int64) * n + both[1])
+    return torch.from_numpy(np.stack([key // n, key % n]))
 
 
 def _ap(y, score) -> float:
