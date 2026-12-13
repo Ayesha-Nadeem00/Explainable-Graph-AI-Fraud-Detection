@@ -1,65 +1,65 @@
-      dataset    split    model features      noise    imbalance  n_seeds  val_pr_auc_mean  val_pr_auc_std  val_f1_mean  val_f1_std
-       amazon   random      gcn      all       none class_weight        3           0.5230          0.1038       0.5664      0.0647
-       amazon   random   gcnind      all       none class_weight        3           0.6161          0.0482       0.6210      0.0334
-       amazon   random       lr      all       none class_weight        3           0.9072          0.0114       0.8600      0.0206
-       amazon   random       lr   allagg       none class_weight        3           0.9112          0.0084       0.8574      0.0210
-       amazon   random majority      all       none class_weight        3           0.0949          0.0000       0.0000      0.0000
-       amazon   random majority   allagg       none class_weight        3           0.0949          0.0000       0.0000      0.0000
-       amazon   random      mlp      all       none class_weight        3           0.9240          0.0100       0.8785      0.0207
-       amazon   random      mlp   allagg       none class_weight        3           0.9265          0.0065       0.8723      0.0113
-       amazon   random       rf      all       none class_weight        3           0.9195          0.0066       0.8683      0.0131
-       amazon   random       rf   allagg       none class_weight        3           0.9187          0.0086       0.8707      0.0159
-       amazon   random     sage      all       none class_weight        3           0.9267          0.0066       0.8830      0.0097
-       amazon   random  sageind      all       none class_weight        3           0.9267          0.0035       0.8747      0.0104
-  amazonrings   random      gcn      all       none class_weight        3           0.7609          0.0224       0.6983      0.0104
-  amazonrings   random     sage      all       none class_weight        3           0.9592          0.0072       0.9115      0.0116
-     elliptic   random      gcn      all       none class_weight        3           0.9369          0.0019       0.8721      0.0047
-     elliptic   random      gcn    local       none class_weight        3           0.8495          0.0076       0.7771      0.0116
-     elliptic   random   gcnind      all       none class_weight        3           0.9263          0.0059       0.8651      0.0078
-     elliptic   random   gcnind    local       none class_weight        3           0.8818          0.0075       0.8128      0.0084
-     elliptic   random       lr      all       none class_weight        3           0.8798          0.0039       0.8512      0.0063
-     elliptic   random       lr    local       none class_weight        3           0.8746          0.0145       0.8301      0.0109
-     elliptic   random       lr localagg       none class_weight        3           0.8756          0.0115       0.8308      0.0071
-     elliptic   random majority      all       none class_weight        3           0.0976          0.0000       0.0000      0.0000
-     elliptic   random majority    local       none class_weight        3           0.0976          0.0000       0.0000      0.0000
-     elliptic   random majority localagg       none class_weight        3           0.0976          0.0000       0.0000      0.0000
-     elliptic   random      mlp      all       none class_weight        3           0.9479          0.0038       0.9065      0.0027
-     elliptic   random      mlp    local       none class_weight        3           0.9327          0.0049       0.8793      0.0085
-     elliptic   random      mlp localagg       none class_weight        3           0.9341          0.0039       0.8841      0.0052
-     elliptic   random       rf      all       none class_weight        3           0.9838          0.0029       0.9523      0.0035
-     elliptic   random       rf    local       none class_weight        3           0.9738          0.0013       0.9284      0.0051
-     elliptic   random       rf localagg       none class_weight        3           0.9753          0.0057       0.9356      0.0080
-     elliptic   random     sage      all       none class_weight        3           0.9512          0.0092       0.9064      0.0089
-     elliptic   random     sage    local       none class_weight        3           0.9370          0.0040       0.8838      0.0049
-     elliptic   random  sageind      all       none class_weight        3           0.9390          0.0052       0.8977      0.0087
-     elliptic   random  sageind    local       none class_weight        3           0.9281          0.0062       0.8813      0.0028
-     elliptic temporal      gcn      all       none class_weight        3           0.7823          0.0121       0.7429      0.0088
-     elliptic temporal      gcn    local       none class_weight        3           0.6591          0.0076       0.6338      0.0089
-     elliptic temporal   gcnind      all       none class_weight        3           0.7102          0.1242       0.6742      0.1127
-     elliptic temporal   gcnind    local       none class_weight        3           0.7833          0.0098       0.7231      0.0081
-     elliptic temporal       lr      all       none class_weight        3           0.5253          0.0000       0.5659      0.0000
-     elliptic temporal       lr    local       none class_weight        3           0.4306          0.0000       0.6911      0.0000
-     elliptic temporal       lr localagg       none class_weight        3           0.5068          0.0000       0.6756      0.0000
-     elliptic temporal majority      all       none class_weight        3           0.0862          0.0000       0.0000      0.0000
-     elliptic temporal majority    local       none class_weight        3           0.0862          0.0000       0.0000      0.0000
-     elliptic temporal majority localagg       none class_weight        3           0.0862          0.0000       0.0000      0.0000
-     elliptic temporal      mlp      all       none class_weight        3           0.7740          0.0093       0.7616      0.0031
-     elliptic temporal      mlp    local       none class_weight        3           0.8865          0.0053       0.8579      0.0073
-     elliptic temporal      mlp localagg       none class_weight        3           0.8769          0.0060       0.8443      0.0098
-     elliptic temporal       rf      all       none class_weight        3           0.9304          0.0004       0.9181      0.0010
-     elliptic temporal       rf    local       none class_weight        3           0.9273          0.0003       0.9044      0.0022
-     elliptic temporal       rf    local       none         none        3           0.9249          0.0005       0.9059      0.0013
-     elliptic temporal       rf    local       none   oversample        3           0.9274          0.0006       0.9028      0.0009
-     elliptic temporal       rf    local       none  undersample        3           0.9234          0.0009       0.9003      0.0038
-     elliptic temporal       rf localagg      add10 class_weight        3           0.9286          0.0014       0.9116      0.0022
-     elliptic temporal       rf localagg      add20 class_weight        3           0.9289          0.0003       0.9143      0.0020
-     elliptic temporal       rf localagg       none class_weight        3           0.9291          0.0007       0.9146      0.0021
-     elliptic temporal       rf localagg   remove10 class_weight        3           0.9281          0.0005       0.9113      0.0022
-     elliptic temporal       rf localagg   remove20 class_weight        3           0.9272          0.0006       0.9085      0.0009
-     elliptic temporal       rf localagg shuffle100 class_weight        3           0.9253          0.0016       0.9019      0.0018
-     elliptic temporal     sage      all       none class_weight        3           0.8230          0.0131       0.8005      0.0155
-     elliptic temporal     sage    local       none class_weight        3           0.8330          0.0224       0.8078      0.0211
-     elliptic temporal  sageind      all       none class_weight        3           0.7983          0.0260       0.7664      0.0291
-     elliptic temporal  sageind    local       none class_weight        3           0.8609          0.0007       0.8337      0.0073
-ellipticrings temporal      gcn    local       none class_weight        1           0.6520             NaN       0.6190         NaN
-ellipticrings temporal     sage    local       none class_weight        1           0.8126             NaN       0.7856         NaN
+      dataset    split    model features      noise    imbalance  n_seeds  val_pr_auc_mean  val_pr_auc_std  val_f1_mean  val_f1_std  test_pr_auc_mean  test_pr_auc_std  test_f1_mean  test_f1_std
+       amazon   random      gcn      all       none class_weight        3           0.5230          0.1038       0.5664      0.0647            0.5364           0.1372        0.5676       0.0726
+       amazon   random   gcnind      all       none class_weight        3           0.6161          0.0482       0.6210      0.0334            0.4938           0.0393        0.2084       0.0769
+       amazon   random       lr      all       none class_weight        3           0.9072          0.0114       0.8600      0.0206            0.8896           0.0109        0.8357       0.0134
+       amazon   random       lr   allagg       none class_weight        3           0.9112          0.0084       0.8574      0.0210            0.8959           0.0085        0.8353       0.0116
+       amazon   random majority      all       none class_weight        3           0.0949          0.0000       0.0000      0.0000            0.0949           0.0000        0.0000       0.0000
+       amazon   random majority   allagg       none class_weight        3           0.0949          0.0000       0.0000      0.0000            0.0949           0.0000        0.0000       0.0000
+       amazon   random      mlp      all       none class_weight        3           0.9240          0.0100       0.8785      0.0207            0.8995           0.0180        0.8530       0.0220
+       amazon   random      mlp   allagg       none class_weight        3           0.9265          0.0065       0.8723      0.0113            0.9091           0.0053        0.8536       0.0181
+       amazon   random       rf      all       none class_weight        3           0.9195          0.0066       0.8683      0.0131            0.9048           0.0169        0.8365       0.0152
+       amazon   random       rf   allagg       none class_weight        3           0.9187          0.0086       0.8707      0.0159            0.9074           0.0185        0.8339       0.0207
+       amazon   random     sage      all       none class_weight        3           0.9267          0.0066       0.8830      0.0097            0.9081           0.0031        0.8517       0.0281
+       amazon   random  sageind      all       none class_weight        3           0.9267          0.0035       0.8747      0.0104            0.9063           0.0039        0.8517       0.0271
+  amazonrings   random      gcn      all       none class_weight        3           0.7609          0.0224       0.6983      0.0104            0.7416           0.0284        0.6777       0.0354
+  amazonrings   random     sage      all       none class_weight        3           0.9592          0.0072       0.9115      0.0116            0.9470           0.0066        0.8908       0.0156
+     elliptic   random      gcn      all       none class_weight        3           0.9369          0.0019       0.8721      0.0047            0.9315           0.0026        0.8645       0.0040
+     elliptic   random      gcn    local       none class_weight        3           0.8495          0.0076       0.7771      0.0116            0.8606           0.0038        0.7781       0.0116
+     elliptic   random   gcnind      all       none class_weight        3           0.9263          0.0059       0.8651      0.0078            0.8521           0.0104        0.7547       0.0169
+     elliptic   random   gcnind    local       none class_weight        3           0.8818          0.0075       0.8128      0.0084            0.7405           0.0064        0.6200       0.0301
+     elliptic   random       lr      all       none class_weight        3           0.8798          0.0039       0.8512      0.0063            0.8752           0.0200        0.8437       0.0214
+     elliptic   random       lr    local       none class_weight        3           0.8746          0.0145       0.8301      0.0109            0.8769           0.0126        0.8318       0.0170
+     elliptic   random       lr localagg       none class_weight        3           0.8756          0.0115       0.8308      0.0071            0.8883           0.0170        0.8323       0.0135
+     elliptic   random majority      all       none class_weight        3           0.0976          0.0000       0.0000      0.0000            0.0976           0.0000        0.0000       0.0000
+     elliptic   random majority    local       none class_weight        3           0.0976          0.0000       0.0000      0.0000            0.0976           0.0000        0.0000       0.0000
+     elliptic   random majority localagg       none class_weight        3           0.0976          0.0000       0.0000      0.0000            0.0976           0.0000        0.0000       0.0000
+     elliptic   random      mlp      all       none class_weight        3           0.9479          0.0038       0.9065      0.0027            0.9502           0.0037        0.9016       0.0075
+     elliptic   random      mlp    local       none class_weight        3           0.9327          0.0049       0.8793      0.0085            0.9301           0.0157        0.8775       0.0170
+     elliptic   random      mlp localagg       none class_weight        3           0.9341          0.0039       0.8841      0.0052            0.9351           0.0049        0.8764       0.0113
+     elliptic   random       rf      all       none class_weight        3           0.9838          0.0029       0.9523      0.0035            0.9833           0.0014        0.9493       0.0022
+     elliptic   random       rf    local       none class_weight        3           0.9738          0.0013       0.9284      0.0051            0.9735           0.0037        0.9258       0.0094
+     elliptic   random       rf localagg       none class_weight        3           0.9753          0.0057       0.9356      0.0080            0.9762           0.0027        0.9349       0.0048
+     elliptic   random     sage      all       none class_weight        3           0.9512          0.0092       0.9064      0.0089            0.9484           0.0063        0.9018       0.0097
+     elliptic   random     sage    local       none class_weight        3           0.9370          0.0040       0.8838      0.0049            0.9419           0.0073        0.8872       0.0121
+     elliptic   random  sageind      all       none class_weight        3           0.9390          0.0052       0.8977      0.0087            0.8384           0.0124        0.7811       0.0150
+     elliptic   random  sageind    local       none class_weight        3           0.9281          0.0062       0.8813      0.0028            0.8348           0.0291        0.7754       0.0171
+     elliptic temporal      gcn      all       none class_weight        3           0.7823          0.0121       0.7429      0.0088            0.4651           0.0323        0.4818       0.0280
+     elliptic temporal      gcn    local       none class_weight        3           0.6591          0.0076       0.6338      0.0089            0.4477           0.0020        0.4389       0.0215
+     elliptic temporal   gcnind      all       none class_weight        3           0.7102          0.1242       0.6742      0.1127            0.3366           0.1429        0.3981       0.1374
+     elliptic temporal   gcnind    local       none class_weight        3           0.7833          0.0098       0.7231      0.0081            0.2185           0.0386        0.3245       0.0402
+     elliptic temporal       lr      all       none class_weight        3           0.5253          0.0000       0.5659      0.0000            0.1815           0.0000        0.2600       0.0000
+     elliptic temporal       lr    local       none class_weight        3           0.4306          0.0000       0.6911      0.0000            0.2277           0.0000        0.4492       0.0000
+     elliptic temporal       lr localagg       none class_weight        3           0.5068          0.0000       0.6756      0.0000            0.3327           0.0000        0.4380       0.0000
+     elliptic temporal majority      all       none class_weight        3           0.0862          0.0000       0.0000      0.0000            0.0461           0.0000        0.0000       0.0000
+     elliptic temporal majority    local       none class_weight        3           0.0862          0.0000       0.0000      0.0000            0.0461           0.0000        0.0000       0.0000
+     elliptic temporal majority localagg       none class_weight        3           0.0862          0.0000       0.0000      0.0000            0.0461           0.0000        0.0000       0.0000
+     elliptic temporal      mlp      all       none class_weight        3           0.7740          0.0093       0.7616      0.0031            0.4581           0.0062        0.5034       0.0744
+     elliptic temporal      mlp    local       none class_weight        3           0.8865          0.0053       0.8579      0.0073            0.4930           0.0049        0.5642       0.0065
+     elliptic temporal      mlp localagg       none class_weight        3           0.8769          0.0060       0.8443      0.0098            0.4180           0.0445        0.4955       0.0295
+     elliptic temporal       rf      all       none class_weight        3           0.9304          0.0004       0.9181      0.0010            0.5506           0.0020        0.6173       0.0001
+     elliptic temporal       rf    local       none class_weight        3           0.9273          0.0003       0.9044      0.0022            0.5387           0.0036        0.6011       0.0015
+     elliptic temporal       rf    local       none         none        3           0.9249          0.0005       0.9059      0.0013            0.5336           0.0008        0.6041       0.0026
+     elliptic temporal       rf    local       none   oversample        3           0.9274          0.0006       0.9028      0.0009            0.5388           0.0042        0.6004       0.0060
+     elliptic temporal       rf    local       none  undersample        3           0.9234          0.0009       0.9003      0.0038            0.5333           0.0040        0.5906       0.0102
+     elliptic temporal       rf localagg      add10 class_weight        3           0.9286          0.0014       0.9116      0.0022            0.5538           0.0035        0.6056       0.0065
+     elliptic temporal       rf localagg      add20 class_weight        3           0.9289          0.0003       0.9143      0.0020            0.5520           0.0037        0.6035       0.0155
+     elliptic temporal       rf localagg       none class_weight        3           0.9291          0.0007       0.9146      0.0021            0.5628           0.0040        0.6127       0.0044
+     elliptic temporal       rf localagg   remove10 class_weight        3           0.9281          0.0005       0.9113      0.0022            0.5549           0.0026        0.6149       0.0038
+     elliptic temporal       rf localagg   remove20 class_weight        3           0.9272          0.0006       0.9085      0.0009            0.5529           0.0020        0.6156       0.0034
+     elliptic temporal       rf localagg shuffle100 class_weight        3           0.9253          0.0016       0.9019      0.0018            0.5365           0.0016        0.5937       0.0054
+     elliptic temporal     sage      all       none class_weight        3           0.8230          0.0131       0.8005      0.0155            0.5314           0.0104        0.5653       0.0127
+     elliptic temporal     sage    local       none class_weight        3           0.8330          0.0224       0.8078      0.0211            0.5097           0.0062        0.5562       0.0085
+     elliptic temporal  sageind      all       none class_weight        3           0.7983          0.0260       0.7664      0.0291            0.4339           0.0179        0.4727       0.0344
+     elliptic temporal  sageind    local       none class_weight        3           0.8609          0.0007       0.8337      0.0073            0.3478           0.0296        0.4738       0.0178
+ellipticrings temporal      gcn    local       none class_weight        1           0.6520             NaN       0.6190         NaN            0.4176              NaN        0.3824          NaN
+ellipticrings temporal     sage    local       none class_weight        1           0.8126             NaN       0.7856         NaN            0.5656              NaN        0.5431          NaN
