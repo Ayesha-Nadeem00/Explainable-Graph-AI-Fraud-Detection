@@ -4,7 +4,7 @@ When does graph structure help, and can the evidence be trusted?
 
 CS-451 Artificial Intelligence, Final Semester Project (Track A, R&D) International Islamic University, Islamabad. Instructor: Dr. Ahmad Mustafa
 
-Live app: LIVE_APP_LINK_HERE
+Live app: https://explainable-graph-ai-fraud-detection-yzw3udjmc628svh4ebcshg.streamlit.app/
 
 What this project is about
 
