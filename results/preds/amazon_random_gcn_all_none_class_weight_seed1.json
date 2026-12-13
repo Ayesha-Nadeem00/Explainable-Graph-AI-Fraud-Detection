@@ -1,0 +1,26 @@
+{
+  "name": "amazon_random_gcn_all_none_class_weight_seed1",
+  "dataset": "amazon",
+  "split": "random",
+  "model": "gcn",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "transductive"
+  },
+  "val_pr_auc": 0.5388856203908532,
+  "val_threshold": 0.7215844988822937,
+  "val_f1": 0.5697674418604651,
+  "test_pr_auc": 0.5854655866354325,
+  "test_f1_at_val_threshold": 0.5602409638554217,
+  "seconds": 180.8,
+  "epochs_run": 200,
+  "best_epoch": 188
+}

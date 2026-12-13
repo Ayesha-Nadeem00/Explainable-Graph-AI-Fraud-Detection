@@ -1,0 +1,26 @@
+{
+  "name": "amazon_random_sageind_all_none_class_weight_seed0",
+  "dataset": "amazon",
+  "split": "random",
+  "model": "sageind",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 0,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "inductive"
+  },
+  "val_pr_auc": 0.9254925776006703,
+  "val_threshold": 0.8379385471343994,
+  "val_f1": 0.868421052631579,
+  "test_pr_auc": 0.9087148910415163,
+  "test_f1_at_val_threshold": 0.8306709265175719,
+  "seconds": 27.8,
+  "epochs_run": 68,
+  "best_epoch": 38
+}

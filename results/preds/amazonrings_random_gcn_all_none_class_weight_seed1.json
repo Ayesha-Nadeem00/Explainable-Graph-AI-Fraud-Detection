@@ -1,0 +1,26 @@
+{
+  "name": "amazonrings_random_gcn_all_none_class_weight_seed1",
+  "dataset": "amazonrings",
+  "split": "random",
+  "model": "gcn",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "transductive"
+  },
+  "val_pr_auc": 0.7766681967943786,
+  "val_threshold": 0.6600147485733032,
+  "val_f1": 0.6975881261595547,
+  "test_pr_auc": 0.7111421918101061,
+  "test_f1_at_val_threshold": 0.6417582417582418,
+  "seconds": 182.3,
+  "epochs_run": 200,
+  "best_epoch": 196
+}
