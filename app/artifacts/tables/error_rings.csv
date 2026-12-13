@@ -1,0 +1,11 @@
+seed,ring_id,ring_size,recall,coverage,score,cause
+1,28,5,0.375,1.0,0.998,ring visible to explainer but ranked low; cause not checked
+2,13,6,0.4,0.4,0.97,ring members outside explained neighbourhood
+1,9,6,0.4,0.9,1.0,ring visible to explainer but ranked low; cause not checked
+2,42,8,0.429,0.429,0.991,ring members outside explained neighbourhood
+1,11,7,0.5,0.833,0.918,ring visible to explainer but ranked low; cause not checked
+0,15,9,0.5,1.0,0.993,ring visible to explainer but ranked low; cause not checked
+0,43,5,0.5,1.0,1.0,ring visible to explainer but ranked low; cause not checked
+1,37,6,0.5,1.0,1.0,ring visible to explainer but ranked low; cause not checked
+2,39,6,0.5,1.0,0.915,ring visible to explainer but ranked low; cause not checked
+1,21,9,0.562,0.875,0.997,ring visible to explainer but ranked low; cause not checked
