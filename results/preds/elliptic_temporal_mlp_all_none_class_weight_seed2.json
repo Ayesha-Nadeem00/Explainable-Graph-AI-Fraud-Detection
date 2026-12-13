@@ -1,0 +1,22 @@
+{
+  "name": "elliptic_temporal_mlp_all_none_class_weight_seed2",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "mlp",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "units": 64,
+    "dropout": 0.2
+  },
+  "val_pr_auc": 0.7712296346855932,
+  "val_threshold": 0.6879869699478149,
+  "val_f1": 0.765079365079365,
+  "test_pr_auc": 0.4651864406375514,
+  "test_f1_at_val_threshold": 0.5291479820627802,
+  "seconds": 33.2,
+  "epochs_run": 46,
+  "best_epoch": 36
+}

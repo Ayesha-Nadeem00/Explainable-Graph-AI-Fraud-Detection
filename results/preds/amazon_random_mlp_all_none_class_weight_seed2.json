@@ -1,0 +1,22 @@
+{
+  "name": "amazon_random_mlp_all_none_class_weight_seed2",
+  "dataset": "amazon",
+  "split": "random",
+  "model": "mlp",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "units": 128,
+    "dropout": 0.4
+  },
+  "val_pr_auc": 0.9135299722600586,
+  "val_threshold": 0.8235790729522705,
+  "val_f1": 0.8761904761904762,
+  "test_pr_auc": 0.9178101330029405,
+  "test_f1_at_val_threshold": 0.8782051282051282,
+  "seconds": 34.5,
+  "epochs_run": 71,
+  "best_epoch": 61
+}

@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_temporal_sageind_local_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "sageind",
+  "features": "local",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "inductive"
+  },
+  "val_pr_auc": 0.8604269471288838,
+  "val_threshold": 0.9333867430686951,
+  "val_f1": 0.8373983739837398,
+  "test_pr_auc": 0.3183369413336623,
+  "test_f1_at_val_threshold": 0.45385779122541603,
+  "seconds": 181.9,
+  "epochs_run": 134,
+  "best_epoch": 104
+}
