@@ -67,6 +67,9 @@ def load_pred_file(path) -> pd.DataFrame:
 def find_threshold(obj):
     """First numeric value whose key contains 'thr'/'thresh' (searches nested dicts)."""
     if isinstance(obj, dict):
+        v = obj.get("val_threshold")
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
         for k, v in obj.items():
             if isinstance(v, (int, float)) and not isinstance(v, bool) and re.search(r"thr|thresh", str(k).lower()):
                 return float(v)
@@ -125,8 +128,17 @@ def evaluate_all(preds_dir, n_boot: int = 500) -> pd.DataFrame:
         df = load_pred_file(p)
         thr, src = threshold_for(p, df)
         main = is_clean(meta["noise"]) and (meta["imbalance"] == MAIN_IMBALANCE or not has_main)
+        ev = evaluate_df(df, thr, n_boot if main else 0)
+        jf1 = None                                   # cross-check against Zainab's own number in the .json
+        jp = Path(p).with_name(stem(p) + ".json")
+        if jp.exists():
+            try:
+                jf1 = json.load(open(jp)).get("test_f1_at_val_threshold")
+            except Exception:
+                jf1 = None
+        ok = (abs(ev["f1"] - jf1) < 1e-4) if (jf1 is not None and src == "json") else None
         rows.append({**meta, "path": str(p), "thr_source": src, "has_train": bool((df.subset == "train").any()),
-                     **evaluate_df(df, thr, n_boot if main else 0)})
+                     "json_test_f1": jf1, "f1_matches_json": ok, **ev})
     return pd.DataFrame(rows)
 
 

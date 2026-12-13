@@ -12,6 +12,8 @@ if runs:
     df = pd.DataFrame([m for _, m in runs])
     for c in ["dataset", "split", "model", "features", "noise", "imbalance", "seed"]:
         print(f"{c:10s}:", sorted(df[c].unique().tolist()))
+    print("\nfiles per dataset x split:\n", pd.crosstab(df.dataset, df.split).to_string())
+    print("\nfiles per dataset x model x features:\n", pd.crosstab([df.dataset, df.model], df.features).to_string())
     p = runs[0][0]; print("\nExample file:", p.name)
     d = load_pred_file(p); print(d.head(3).to_string()); print("subsets:", d.subset.value_counts().to_dict())
     jp = p.with_name(stem(p) + ".json")

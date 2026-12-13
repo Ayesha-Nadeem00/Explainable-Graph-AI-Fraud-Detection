@@ -7,8 +7,8 @@ MAIN_IMBALANCE = "class_weight"
 # model names that are GNNs
 GNN_MODELS = {"gcn", "sage", "graphsage"}
 # feature-set tokens that mean "neighbourhood-aggregated features"
-AGG_FEATURES = {"localagg"}
+AGG_FEATURES = {"localagg", "allagg"}
 # the realistic (leakage-aware) split of each dataset
-REALISTIC_SPLIT = {"elliptic": "temporal", "amazon": "inductive"}
+REALISTIC_SPLIT = {"elliptic": "temporal", "amazon": "temporal"}   # if missing, "temporal" is used
 # (first, second) split pair used for H1
 PAIRS = {"random": "temporal", "transductive": "inductive"}

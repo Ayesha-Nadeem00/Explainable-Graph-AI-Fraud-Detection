@@ -21,9 +21,17 @@ def ms(x):
     return float(x.mean()), float(x.std(ddof=1)) if len(x) > 1 else 0.0
 
 
-def clean(r): return r[r.noise.map(is_clean)]
-def realistic(r): return r[r.apply(lambda x: x.split == REALISTIC_SPLIT.get(x.dataset), axis=1)] if len(r) else r
-def main_imb(r): return r[r.imbalance == MAIN_IMBALANCE] if (r.imbalance == MAIN_IMBALANCE).any() else r
+def clean(r): return r if r.empty else r[r.noise.map(is_clean)]
+def realistic(r):
+    """Rows of the realistic split of each dataset (falls back to 'temporal' if the configured split is absent)."""
+    keep = []
+    for ds, g in (r.groupby("dataset") if len(r) else []):
+        avail, want = set(g.split), REALISTIC_SPLIT.get(ds)
+        sp = next((c for c in [want, "temporal", "inductive", "random"] if c in avail), None)
+        if sp:
+            keep.append(g[g.split == sp])
+    return pd.concat(keep) if keep else r.iloc[0:0]
+def main_imb(r): return r if r.empty else (r[r.imbalance == MAIN_IMBALANCE] if (r.imbalance == MAIN_IMBALANCE).any() else r)
 def ci(g, lo, hi): return f"[{g[lo].mean():.3f}, {g[hi].mean():.3f}]" if g[lo].notna().any() else ""
 
 
@@ -119,6 +127,8 @@ def aggregation_table(runs):
 def overfit_table(runs):
     """Train vs val vs test score (needs files saved with --save-train). SOP-8.5."""
     rows = []
+    if not runs.has_train.any():
+        return pd.DataFrame()          # files were saved without train rows (no --save-train)
     for _, x in main_imb(realistic(clean(runs[runs.has_train]))).iterrows():
         df = load_pred_file(x.path); rec = dict(dataset=x.dataset, model=f"{x.model}+{x.features}", seed=x.seed)
         for sub in ["train", "val", "test"]:
@@ -168,6 +178,10 @@ def main():
         print("WARNING: no file has a 'no noise' token. Edit NO_NOISE in src/ayesha_config.py. Tokens found:", sorted(runs.noise.unique()))
     if not (runs.imbalance == MAIN_IMBALANCE).any():
         print(f"NOTE: MAIN_IMBALANCE='{MAIN_IMBALANCE}' not found; using all imbalance settings. Found:", sorted(runs.imbalance.unique()))
+    bad = runs[runs.f1_matches_json.eq(False)]
+    print(f"Cross-check with Zainab's json: {int(runs.f1_matches_json.eq(True).sum())} files match, {len(bad)} differ")
+    if len(bad):
+        print(bad[["path", "f1", "json_test_f1"]].head().to_string())
     runs.to_csv(tabs / "all_runs.csv", index=False)
     out = {"h1_gap": table_h1_gap(runs)}
     out["model_comparison"], out["h2_check"] = table_compare(runs)
