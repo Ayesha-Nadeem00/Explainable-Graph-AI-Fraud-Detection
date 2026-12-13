@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_temporal_gcnind_local_none_class_weight_seed0",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "gcnind",
+  "features": "local",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 0,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "inductive"
+  },
+  "val_pr_auc": 0.7725005440580269,
+  "val_threshold": 0.9086450338363647,
+  "val_f1": 0.7138314785373608,
+  "test_pr_auc": 0.25653415018193926,
+  "test_f1_at_val_threshold": 0.363103953147877,
+  "seconds": 127.5,
+  "epochs_run": 84,
+  "best_epoch": 54
+}

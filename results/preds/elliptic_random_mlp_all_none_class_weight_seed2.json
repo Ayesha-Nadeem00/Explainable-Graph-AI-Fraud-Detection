@@ -1,0 +1,22 @@
+{
+  "name": "elliptic_random_mlp_all_none_class_weight_seed2",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "mlp",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "units": 128,
+    "dropout": 0.4
+  },
+  "val_pr_auc": 0.9507682481399455,
+  "val_threshold": 0.8109402656555176,
+  "val_f1": 0.9083503054989817,
+  "test_pr_auc": 0.9525499034283774,
+  "test_f1_at_val_threshold": 0.9092002405291641,
+  "seconds": 75.8,
+  "epochs_run": 70,
+  "best_epoch": 60
+}

@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_random_gcn_all_none_class_weight_seed2",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "gcn",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "transductive"
+  },
+  "val_pr_auc": 0.9366523320363247,
+  "val_threshold": 0.8202852606773376,
+  "val_f1": 0.8724559023066486,
+  "test_pr_auc": 0.9344594931218533,
+  "test_f1_at_val_threshold": 0.8678787878787879,
+  "seconds": 496.2,
+  "epochs_run": 200,
+  "best_epoch": 195
+}

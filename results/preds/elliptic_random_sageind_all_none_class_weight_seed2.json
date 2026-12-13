@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_random_sageind_all_none_class_weight_seed2",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "sageind",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 2,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "inductive"
+  },
+  "val_pr_auc": 0.9439754893546568,
+  "val_threshold": 0.9033965468406677,
+  "val_f1": 0.9064449064449065,
+  "test_pr_auc": 0.8522435288960132,
+  "test_f1_at_val_threshold": 0.7946488294314381,
+  "seconds": 320.7,
+  "epochs_run": 180,
+  "best_epoch": 150
+}

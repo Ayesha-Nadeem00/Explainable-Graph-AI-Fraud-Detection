@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_temporal_sage_all_none_class_weight_seed0",
+  "dataset": "elliptic",
+  "split": "temporal",
+  "model": "sage",
+  "features": "all",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 0,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "transductive"
+  },
+  "val_pr_auc": 0.8379720776912521,
+  "val_threshold": 0.735855221748352,
+  "val_f1": 0.8171701112877583,
+  "test_pr_auc": 0.5300567969542656,
+  "test_f1_at_val_threshold": 0.5682888540031397,
+  "seconds": 374.7,
+  "epochs_run": 141,
+  "best_epoch": 111
+}

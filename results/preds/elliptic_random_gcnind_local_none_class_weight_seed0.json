@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_random_gcnind_local_none_class_weight_seed0",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "gcnind",
+  "features": "local",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 0,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "inductive"
+  },
+  "val_pr_auc": 0.8785637711629041,
+  "val_threshold": 0.8618231415748596,
+  "val_f1": 0.8156583629893238,
+  "test_pr_auc": 0.7351400347374465,
+  "test_f1_at_val_threshold": 0.6220971147079521,
+  "seconds": 275.7,
+  "epochs_run": 200,
+  "best_epoch": 186
+}

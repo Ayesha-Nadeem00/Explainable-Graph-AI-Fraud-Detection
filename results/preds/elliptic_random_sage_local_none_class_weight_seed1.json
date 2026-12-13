@@ -1,0 +1,26 @@
+{
+  "name": "elliptic_random_sage_local_none_class_weight_seed1",
+  "dataset": "elliptic",
+  "split": "random",
+  "model": "sage",
+  "features": "local",
+  "noise": "none",
+  "imbalance": "class_weight",
+  "seed": 1,
+  "params": {
+    "hidden": 64,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "patience": 30,
+    "setting": "transductive"
+  },
+  "val_pr_auc": 0.9375963780900987,
+  "val_threshold": 0.8172044157981873,
+  "val_f1": 0.8851121685927941,
+  "test_pr_auc": 0.9463311428846407,
+  "test_f1_at_val_threshold": 0.8935658448586891,
+  "seconds": 385.0,
+  "epochs_run": 200,
+  "best_epoch": 199
+}
