@@ -17,3 +17,9 @@ venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Model weights (large; share via Drive, not git)
+*.pt
+
+# Test cache
+.pytest_cache/

@@ -1,0 +1,11 @@
+cause,count
+Confident false alarm: legitimate node scored very high (0.900) far above the threshold so its features resemble the fraud profile,1
+Confident false alarm: legitimate node scored very high (0.926) far above the threshold so its features resemble the fraud profile,1
+Confident false alarm: legitimate node scored very high (0.932) far above the threshold so its features resemble the fraud profile,1
+Confident false alarm: legitimate node scored very high (0.965) far above the threshold so its features resemble the fraud profile,1
+Confident false alarm: legitimate node scored very high (0.968) far above the threshold so its features resemble the fraud profile,1
+Confident miss: fraud node scored very low (0.005) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal,1
+Confident miss: fraud node scored very low (0.014) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal,1
+Confident miss: fraud node scored very low (0.017) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal,1
+Confident miss: fraud node scored very low (0.024) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal,1
+Confident miss: fraud node scored very low (0.051) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal,1

@@ -1,0 +1,11 @@
+node_id,subset,time_step,y_true,y_score,pred,confidence_error,error_type,cause
+3999,test,,1,0.004741608880232851,0,0.7334525524107671,FN,Confident miss: fraud node scored very low (0.005) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal
+4888,test,,1,0.01395304155082211,0,0.7242411197401779,FN,Confident miss: fraud node scored very low (0.014) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal
+5764,test,,1,0.016951128006231296,0,0.7212430332847687,FN,Confident miss: fraud node scored very low (0.017) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal
+5922,test,,1,0.023587265049006993,0,0.714606896241993,FN,Confident miss: fraud node scored very low (0.024) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal
+10245,test,,1,0.05130063528854918,0,0.6868935260024508,FN,Confident miss: fraud node scored very low (0.051) far below the threshold so its features look like those of legitimate nodes and the model found no fraud signal
+11657,test,,0,0.9683780870928785,1,0.23018392580187852,FP,Confident false alarm: legitimate node scored very high (0.968) far above the threshold so its features resemble the fraud profile
+9061,test,,0,0.9646014158999069,1,0.22640725460890687,FP,Confident false alarm: legitimate node scored very high (0.965) far above the threshold so its features resemble the fraud profile
+11872,test,,0,0.9319019054423754,1,0.19370774415137537,FP,Confident false alarm: legitimate node scored very high (0.932) far above the threshold so its features resemble the fraud profile
+10584,test,,0,0.9258996213259355,1,0.1877054600349355,FP,Confident false alarm: legitimate node scored very high (0.926) far above the threshold so its features resemble the fraud profile
+10239,test,,0,0.9000610214017652,1,0.16186686011076523,FP,Confident false alarm: legitimate node scored very high (0.900) far above the threshold so its features resemble the fraud profile

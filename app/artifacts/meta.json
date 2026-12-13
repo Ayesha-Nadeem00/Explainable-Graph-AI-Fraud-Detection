@@ -1,0 +1,6 @@
+{
+ "ring_thr": 0.5,
+ "thresholds": {
+  "amazon": 0.738194161291
+ }
+}
