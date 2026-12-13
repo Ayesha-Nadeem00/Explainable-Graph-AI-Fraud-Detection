@@ -11,3 +11,13 @@ Raw datasets are not committed to GitHub.
 They will be downloaded locally using the download script.
 
 No personal data is used.
+
+
+## Elliptic Data Set
+Source: https://www.kaggle.com/datasets/ellipticco/elliptic-data-set
+Licence: CC BY-NC-ND 4.0 (checked on the Kaggle page).
+Citation: Weber et al. (2019), "Anti-Money Laundering in Bitcoin: Experimenting with
+Graph Convolutional Networks for Financial Forensics", KDD Workshop on Anomaly Detection in Finance.
+Use here: non-commercial coursework. The data is downloaded by script and not committed.
+Only aggregate results are published; the public app shows no per-transaction records
+of this data set, and ring examples use anonymised node ids.

@@ -77,7 +77,8 @@ with tab1:
                 else:
                     r = row.iloc[0]; s = float(r.y_score)
                     st.metric("Fraud score", f"{s:.3f}", delta=f"threshold {thr:.3f}", delta_color="off")
-                    st.write("Time step:", int(r.time_step), "| prediction:", "**FRAUD**" if s >= thr else "**legitimate**")
+                    step_txt = "n/a (this dataset has no time steps)" if pd.isna(r.time_step) else int(r.time_step)
+                    st.write("Time step:", step_txt, "| prediction:", "**FRAUD**" if s >= thr else "**legitimate**")
                     if abs(s - thr) < MARGIN:
                         st.warning("Low confidence: the score is close to the threshold. Review manually.")
 
@@ -92,3 +93,6 @@ with tab2:
     for fig in sorted((ART / "figures").glob("*.png")) if (ART / "figures").exists() else []:
         st.image(str(fig), caption=fig.stem)
 st.divider(); st.caption(DISCLAIMER)
+st.caption("Data: Elliptic Data Set (Weber et al., 2019; CC BY-NC-ND 4.0) and the Amazon fraud graph (GADBench version). "
+           "No raw data or per-transaction records of the Elliptic data set are published here: only aggregate results and "
+           "anonymised synthetic ring examples. Coursework project, non-commercial.")
