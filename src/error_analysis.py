@@ -49,9 +49,9 @@ def main():
     sel["cause"] = sel.apply(suggest_node_cause, axis=1)
     sel.to_csv(out / "error_nodes.csv", index=False); print(f"wrote error_nodes.csv ({len(sel)} rows) - CHECK the cause column")
 
-    rec = ROOT / f"results/explanations/{dataset}_{model}_records.csv"
-    if rec.exists():
-        r = pd.read_csv(rec); r = r[r.condition == "base"]
+    recs = sorted((ROOT / "results/explanations").glob(f"{dataset}_{model}*_records.csv"))
+    if recs:
+        r = pd.read_csv(recs[0]); r = r[r.condition == "base"]; print("ring records:", recs[0].name)
         g = r.groupby("ring_id").agg(recall=("recall", "mean"), ring_size=("ring_size", "first"),
                                      in_sub=("ring_in_subgraph", "mean"), score=("score", "mean")).reset_index().nsmallest(10, "recall")
         def why(x):
