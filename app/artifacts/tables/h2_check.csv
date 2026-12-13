@@ -1,0 +1,7 @@
+dataset,imbalance,gnn,gnn_features,reference,f1_diff_vs_reference,seed_spread,gnn_advantage
+amazon,class_weight,gcn,all,rf+allagg,-0.26632266938540883,0.07257763012621243,False
+amazon,class_weight,sage,all,rf+allagg,0.017802283742426872,0.02805306950607902,False
+elliptic,class_weight,gcn,all,rf+localagg,-0.1308292147698527,0.028016206716987194,False
+elliptic,class_weight,gcn,local,rf+localagg,-0.17375507318503364,0.021508326953922127,False
+elliptic,class_weight,sage,all,rf+localagg,-0.047355426757524355,0.012697577395816475,False
+elliptic,class_weight,sage,local,rf+localagg,-0.056519177758555084,0.00851887580410447,False
